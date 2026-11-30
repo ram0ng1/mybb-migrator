@@ -50,6 +50,7 @@ class StepCatalog
             // sentido depois de conferir as conversas no flarum/messages.
             self::s('messages-drop-byobu', 'mybb:messages-drop-byobu', '2', dangerous: true, options: ['dry-run', 'include-native'], manual: true),
             self::s('polls',          'mybb:polls',          '2', options: ['dry-run']),
+            self::s('prefixes',       'mybb:prefixes',       '2', options: ['dry-run', 'overwrite']),
             self::s('trade-feedback', 'mybb:trade-feedback', '2'),
             // --photo-owner fica de fora do painel: o valor "1" (id do admin) chegaria
             // como flag booleana (GuiRunCommand trata '1' como true).
