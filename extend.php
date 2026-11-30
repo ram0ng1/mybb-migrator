@@ -51,6 +51,7 @@ use Ramon\MybbMigrator\Console\DropByobuMessagesCommand;
 use Ramon\MybbMigrator\Console\CompactQuotesCommand;
 use Ramon\MybbMigrator\Console\FixTapatalkEmojiCommand;
 use Ramon\MybbMigrator\Console\MigratePollsCommand;
+use Ramon\MybbMigrator\Console\MigratePrefixesCommand;
 use Ramon\MybbMigrator\Console\MigrateReviewsCommand;
 use Ramon\MybbMigrator\Console\MigrateSubscriptionsCommand;
 use Ramon\MybbMigrator\Console\MigrateTagsCommand;
@@ -190,6 +191,7 @@ return [
         ->command(MigrateMessagesCommand::class)
         ->command(DropByobuMessagesCommand::class)
         ->command(MigratePollsCommand::class)
+        ->command(MigratePrefixesCommand::class)
         ->command(MigrateTradeFeedbackCommand::class)
         ->command(MigrateReviewsCommand::class)
         ->command(LocalizeReviewPhotosCommand::class)

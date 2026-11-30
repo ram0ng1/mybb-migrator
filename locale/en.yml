@@ -273,6 +273,7 @@ ramon-mybb-migrator:
         messages: Private messages → flarum/messages (3+ people → group-messages groups, folders → pigeonhole). Re-runs replace only conversations it created.
         messages-drop-byobu: Deletes the fof/byobu private discussions the old messages step created (never public discussions). Removing fof/byobu does not delete them.
         polls: Polls + votes → fof/polls.
+        prefixes: Thread prefixes → Rubric (ernestdefoe). Reuses prefixes that already exist and keeps prefixes already set on discussions (--overwrite replaces them).
         trade-feedback: iTrader feedback → traderfeedback.
         reviews: Community Reviews → community-reviews (ernestdefoe).
         make-admin: Promote your account to Admin (set the username).
