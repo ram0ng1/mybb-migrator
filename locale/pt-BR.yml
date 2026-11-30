@@ -275,6 +275,7 @@ ramon-mybb-migrator:
         messages: Mensagens privadas → flarum/messages (3+ pessoas → grupos do group-messages, pastas → pigeonhole). Rodar de novo substitui só as conversas que ele criou.
         messages-drop-byobu: Apaga as discussões privadas do fof/byobu que o passo antigo de mensagens criou (nunca discussões públicas). Remover o fof/byobu não as apaga.
         polls: Enquetes + votos → fof/polls.
+        prefixes: Prefixos de tópico → Rubric (ernestdefoe). Reaproveita prefixos que já existem e mantém o prefixo já definido nas discussões (--overwrite troca).
         trade-feedback: Feedback do iTrader → traderfeedback.
         reviews: Avaliações da comunidade (Community Reviews) → community-reviews (ernestdefoe).
         make-admin: Promove sua conta a Admin (informe o usuário).
