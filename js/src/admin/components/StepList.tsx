@@ -35,6 +35,7 @@ const BOOL_OPTS = [
   "keep-missing-users",
   "no-subject-header",
   "include-native",
+  "overwrite",
 ];
 
 /** Opções cujo input é numérico (as demais com valor são texto livre). */

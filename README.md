@@ -54,6 +54,7 @@ write directly into their tables:
 | `ernestdefoe/group-messages` | PMs with 3+ participants (skipped without it) |
 | `ernestdefoe/pigeonhole` | MyBB custom PM folders + archive (not migrated without it) |
 | `fof/polls` | polls + votes |
+| `ernestdefoe/rubric` | thread prefixes (`mybb:prefixes`) |
 | `fof/upload` | attachments / uploaded files |
 | `huseyinfiliz/traderfeedback` | iTrader trader feedback |
 | `ernestdefoe/community-reviews` | Community Reviews (product reviews) |
@@ -117,6 +118,7 @@ php flarum mybb:forum-perms  --force
 php flarum mybb:subscriptions  --force
 php flarum mybb:messages       --force
 php flarum mybb:polls          --force
+php flarum mybb:prefixes       --force
 php flarum mybb:trade-feedback --force
 php flarum mybb:reviews        --force
 php flarum mybb:make-admin --username YOUR_USERNAME --force
@@ -133,7 +135,7 @@ php flarum cache:clear
 > $steps = @(
 >   'mybb:users','mybb:avatars','mybb:tags','mybb:content','mybb:likes',
 >   'mybb:permissions','mybb:forum-perms','mybb:subscriptions','mybb:messages',
->   'mybb:polls','mybb:trade-feedback','mybb:reviews'
+>   'mybb:polls','mybb:prefixes','mybb:trade-feedback','mybb:reviews'
 > )
 > foreach ($s in $steps) {
 >   Write-Host "==> php flarum $s --force" -ForegroundColor Cyan
@@ -208,6 +210,7 @@ ID/foreign-key dependencies between MyBB and Flarum. Run the phases top to botto
 | **2 — Secondary** | 9 | `mybb:subscriptions` | thread/forum follows |
 | | 10 | `mybb:messages` | private messages (`flarum/messages` + group-messages + pigeonhole) |
 | | 11 | `mybb:polls` | polls + votes (`fof/polls`) |
+| | 11b | `mybb:prefixes` | thread prefixes → Rubric (`ernestdefoe/rubric`): name, color, forums, staff-only; tags each discussion. Never deletes; reuses existing prefixes; `--overwrite` replaces a prefix already set |
 | | 12 | `mybb:trade-feedback` | iTrader (`traderfeedback`) |
 | | 13 | `mybb:reviews` | Community Reviews (`community-reviews`) |
 | | 14 | `mybb:make-admin` | promote your own account to Admin |
@@ -261,6 +264,7 @@ php flarum mybb:subscriptions --force   # thread/forum follows -> flarum/subscri
 php flarum mybb:messages      --force   # private messages -> flarum/messages (see "Private messages" below)
 php flarum mybb:messages-drop-byobu --force # optional, after checking: delete the old fof/byobu PM copy
 php flarum mybb:polls         --force   # polls + votes -> fof/polls
+php flarum mybb:prefixes      --force   # thread prefixes -> Rubric (safe on a live forum)
 php flarum mybb:trade-feedback --force  # iTrader feedback -> traderfeedback
 php flarum mybb:reviews       --force   # Community Reviews -> ernestdefoe/community-reviews
 php flarum mybb:make-admin --username ramon --force   # promote your own account to Admin
