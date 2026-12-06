@@ -204,6 +204,7 @@ ID/foreign-key dependencies between MyBB and Flarum. Run the phases top to botto
 | | 3 | `mybb:avatars` | backfills `users.avatar_url` |
 | | 4 | `mybb:tags` | forums → tags (fid=id) + hierarchy |
 | | 5 | `mybb:content` | threads → discussions (tid=id), posts (pid=id), BBCode→Flarum, mentions |
+| | 5b | `mybb:discussion-views` | thread views → `discussions.view_count` (only needed if the views theme was enabled after `mybb:content`) |
 | | 6 | `mybb:likes` | post likes |
 | | 7 | `mybb:permissions` | default + custom-group permissions |
 | | 8 | `mybb:forum-perms` | per-forum view restrictions → tag perms |
@@ -267,7 +268,26 @@ php flarum mybb:polls         --force   # polls + votes -> fof/polls
 php flarum mybb:prefixes      --force   # thread prefixes -> Rubric (safe on a live forum)
 php flarum mybb:trade-feedback --force  # iTrader feedback -> traderfeedback
 php flarum mybb:reviews       --force   # Community Reviews -> ernestdefoe/community-reviews
+php flarum mybb:discussion-views --force # thread views, if the views theme came after mybb:content
 php flarum mybb:make-admin --username ramon --force   # promote your own account to Admin
+```
+
+#### Discussion views (`mybb:discussion-views`)
+
+`mybb:content` copies each thread's view count, but only when
+`discussions.view_count` already exists, and that column is created by the theme
+that shows views (`ramon/dfs`). If the theme was enabled after the migration,
+the old counts were left out and every discussion started from zero. This command
+fills them in afterwards and touches nothing else, so it is safe on a live forum.
+
+By default the MyBB number is **added** to what Flarum counted since the
+migration. Use `--replace` to overwrite instead (and to run it a second time,
+since adding twice doubles the counts).
+
+```bash
+php flarum mybb:discussion-views --dry-run   # how many discussions would change
+php flarum mybb:discussion-views --force
+php flarum mybb:discussion-views --force --replace   # re-run: MyBB value only
 ```
 
 #### Community Reviews (`mybb:reviews`)
