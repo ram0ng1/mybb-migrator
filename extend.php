@@ -41,6 +41,7 @@ use Ramon\MybbMigrator\Console\MakeAdminCommand;
 use Ramon\MybbMigrator\Console\MigrateAttachmentsCommand;
 use Ramon\MybbMigrator\Console\MigrateAvatarsCommand;
 use Ramon\MybbMigrator\Console\MigrateContentCommand;
+use Ramon\MybbMigrator\Console\MigrateDiscussionViewsCommand;
 use Ramon\MybbMigrator\Console\MigrateForumPermsCommand;
 use Ramon\MybbMigrator\Console\MigrateGroupsCommand;
 use Ramon\MybbMigrator\Console\MigrateImagesCommand;
@@ -156,6 +157,7 @@ return [
         ->command(OptimizeMediaCommand::class)
         ->command(MigrateTagsCommand::class)
         ->command(MigrateContentCommand::class)
+        ->command(MigrateDiscussionViewsCommand::class)
         ->command(MigrateLikesCommand::class)
         ->command(MigratePermissionsCommand::class)
         ->command(MigrateForumPermsCommand::class)
