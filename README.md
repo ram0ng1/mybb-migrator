@@ -205,6 +205,7 @@ ID/foreign-key dependencies between MyBB and Flarum. Run the phases top to botto
 | | 4 | `mybb:tags` | forums → tags (fid=id) + hierarchy |
 | | 5 | `mybb:content` | threads → discussions (tid=id), posts (pid=id), BBCode→Flarum, mentions |
 | | 5b | `mybb:discussion-views` | thread views → `discussions.view_count` (only needed if the views theme was enabled after `mybb:content`) |
+| | 5c | `mybb:user-notes` | personal notepad (UserCP) → profile Notes tab (`ramon/dfs`, `dfs_user_notes`) |
 | | 6 | `mybb:likes` | post likes |
 | | 7 | `mybb:permissions` | default + custom-group permissions |
 | | 8 | `mybb:forum-perms` | per-forum view restrictions → tag perms |
@@ -269,6 +270,7 @@ php flarum mybb:prefixes      --force   # thread prefixes -> Rubric (safe on a l
 php flarum mybb:trade-feedback --force  # iTrader feedback -> traderfeedback
 php flarum mybb:reviews       --force   # Community Reviews -> ernestdefoe/community-reviews
 php flarum mybb:discussion-views --force # thread views, if the views theme came after mybb:content
+php flarum mybb:user-notes --force       # personal notepads -> profile Notes tab (ramon/dfs)
 php flarum mybb:make-admin --username ramon --force   # promote your own account to Admin
 ```
 
@@ -288,6 +290,25 @@ since adding twice doubles the counts).
 php flarum mybb:discussion-views --dry-run   # how many discussions would change
 php flarum mybb:discussion-views --force
 php flarum mybb:discussion-views --force --replace   # re-run: MyBB value only
+```
+
+#### Personal notes (`mybb:user-notes`)
+
+MyBB keeps a private notepad per user (User CP → Notepad, `users.notepad`).
+This command copies it into the profile **Notes** tab of the `ramon/dfs` theme
+(table `dfs_user_notes`, created by `php flarum migrate` after updating the
+theme). Since `mybb:users` keeps the uid as the user id, each note lands on the
+same person. It touches nothing else, so it is safe on a live forum.
+
+It is plain text on both sides: line breaks and the forum's mojibake are fixed,
+nothing else is converted. Users who already wrote notes in Flarum are
+**skipped** (their text is kept), so running it again is safe. Use `--replace`
+to overwrite them with the MyBB notepad.
+
+```bash
+php flarum mybb:user-notes --dry-run   # how many notes would be written
+php flarum mybb:user-notes --force
+php flarum mybb:user-notes --force --replace   # overwrite notes already written in Flarum
 ```
 
 #### Community Reviews (`mybb:reviews`)
