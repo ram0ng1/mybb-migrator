@@ -42,6 +42,7 @@ use Ramon\MybbMigrator\Console\MigrateAttachmentsCommand;
 use Ramon\MybbMigrator\Console\MigrateAvatarsCommand;
 use Ramon\MybbMigrator\Console\MigrateContentCommand;
 use Ramon\MybbMigrator\Console\MigrateDiscussionViewsCommand;
+use Ramon\MybbMigrator\Console\MigrateUserNotesCommand;
 use Ramon\MybbMigrator\Console\MigrateForumPermsCommand;
 use Ramon\MybbMigrator\Console\MigrateGroupsCommand;
 use Ramon\MybbMigrator\Console\MigrateImagesCommand;
@@ -158,6 +159,7 @@ return [
         ->command(MigrateTagsCommand::class)
         ->command(MigrateContentCommand::class)
         ->command(MigrateDiscussionViewsCommand::class)
+        ->command(MigrateUserNotesCommand::class)
         ->command(MigrateLikesCommand::class)
         ->command(MigratePermissionsCommand::class)
         ->command(MigrateForumPermsCommand::class)
